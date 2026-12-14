@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./CSS/style.css">
-    <script type="module" src="./JS/script.js" defer></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/main.js" ></script>
     <title>Calculadora</title>
 </head>
 <body>
@@ -13,31 +13,28 @@
         <div class="calculadora">
             <output class="visor" aria-live="polite">0</output>
             <div class="teclado">
+                   <!-- ação -->
+                <button type="button" data-acao="limpar">C</button>
+                <button type="button" data-acao="apagar">←</button>
+                <button type="button" data-acao="igual">=</button>
+                 <!-- operador -->
+                <button type="button" data-operador="/" aria-label="dividir">÷</button>
                 <!-- número -->
-                <button type="button" data-numero="1">1</button>
-                <button type="button" data-numero="2">2</button>
-                <button type="button" data-numero="3">3</button>
-                <button type="button" data-numero="4">4</button>
-                <button type="button" data-numero="5">5</button>
-                <button type="button" data-numero="6">6</button>
                 <button type="button" data-numero="7">7</button>
                 <button type="button" data-numero="8">8</button>
                 <button type="button" data-numero="9">9</button>
-                <button type="button" data-numero="0">0</button>
-                <button type="button" data-numero=".">.</button>
-
-               <!-- operador -->
-                <button type="button" data-operador="/" aria-label="dividir">÷</button>
                 <button type="button" data-operador="*" aria-label="multiplicar">x</button>
+                <button type="button" data-numero="4">4</button>
+                <button type="button" data-numero="5">5</button>
+                <button type="button" data-numero="6">6</button>
                 <button type="button" data-operador="-" aria-label="subtrair">-</button>
-                <button type="button" data-operador="+" aria-label="somar">+</button>
-                
-            
-                <!-- ação -->
-                <button type="button" data-acao="limpar">C</button>
-                <button type="button" data-acao="igual">=</button>
-                <button type="button" data-acao="apagar">←</button>
-                
+                <button type="button" data-numero="1">1</button>
+                <button type="button" data-numero="2">2</button>
+                <button type="button" data-numero="3">3</button>
+                  <!-- operador -->
+                <button type="button" data-operador="+" aria-label="somar">+</button>              
+                <button type="button" data-numero="0">0</button>
+                <button type="button" data-numero=".">.</button>         
             </div>
         </div>
     </main>
