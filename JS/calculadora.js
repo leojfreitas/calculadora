@@ -1,6 +1,7 @@
 let atual = "0"; // Valor atual exibido na calculadora
 let anterior = null; // Valor anterior armazenado para operações
 let operador = null; // Operador selecionado (+, -, *, /)
+let historico = ""; // Texto digitado que aparece no visor, ex: "2+2+"
 
 export function digitarNumero(numero){
     if (atual === "0"){
@@ -11,12 +12,22 @@ export function digitarNumero(numero){
     }
 }
 export function escolherOperador(op){
-        if(operador !== null && atual !== ""){
-            calcular(); // Se já houver um operador e valor anterior, realiza o cálculo antes de escolher o novo operador
-        }
-        anterior = atual; // Armazena o valor atual como anterior
+    // Dois operadores seguidos: só troca o último sinal do texto
+    if (atual === ""){
+        historico = historico.slice(0, -1) + op; // tira o último caractere e põe o novo
         operador = op;
-        atual = ""; // Reseta o valor atual para receber o próximo número 
+        return;
+    }
+
+    historico = historico + atual + op; // ex: "2+2" + "+" -> "2+2+" (antes do calcular, que troca o atual)
+
+    if (operador !== null){
+        calcular(); // Resolve o parcial por baixo dos panos (atual vira o resultado)
+    }
+
+    anterior = atual; // Armazena o valor atual como anterior
+    operador = op;
+    atual = ""; // Reseta o valor atual para receber o próximo número
 }
 export function calcular(){
     if (operador === null || anterior === null || atual === ""){
@@ -40,8 +51,9 @@ export function getAtual(){
     return atual; // Retorna o valor atual exibido na calculadora
 }
 export function getExpressao(){
-    if (operador === null){
-        return atual;                      // sem operador: mostra só o número
-    }
-    return anterior + operador + atual;    // ex: "2" + "+" + "2" = "2+2"
+    return historico + atual;              // ex: "2+2+" + "2" = "2+2+2"
+}
+
+export function limparHistorico(){
+    historico = "";                        // usado depois do "=": o visor mostra só o resultado
 }

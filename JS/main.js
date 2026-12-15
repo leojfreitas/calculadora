@@ -1,6 +1,17 @@
-import { digitarNumero, escolherOperador, calcular, limpar, apagar, getExpressao } from "./calculadora.js";
+import { digitarNumero, escolherOperador, calcular, limpar, apagar, getExpressao, limparHistorico } from "./calculadora.js";
 function atualizarVisor() {
-    visor.textContent = getExpressao();
+    const texto = getExpressao(); // a expressão atual, ex: "12+34+5"
+    visor.textContent = texto;
+
+    // Tira as duas classes e coloca a que combina com o tamanho do texto
+    visor.classList.remove("medio", "pequeno");
+
+    if (texto.length > 30) {
+        visor.classList.add("pequeno"); // texto longo: fonte menor
+    } else if (texto.length > 11) {
+        visor.classList.add("medio"); // texto médio: fonte um pouco menor
+    }
+    // até 11 caracteres: sem classe, fonte normal
 }
 // Pega o visor da página (o <output class="visor">)
 const visor = document.querySelector(".visor");
@@ -36,6 +47,7 @@ teclado.addEventListener("click", (evento) => {
     // O botão tem data-acao? Confere qual é a ação
     if (botao.dataset.acao === "igual") {
         calcular();
+        limparHistorico(); // some o texto digitado, fica só o resultado
     }
     if (botao.dataset.acao === "limpar") {
         limpar();
