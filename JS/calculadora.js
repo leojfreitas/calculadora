@@ -1,3 +1,12 @@
+const operacoes ={
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+    "/": (a, b) => {
+    if (b === 0) return null;   // sinaliza erro (dividir por zero)
+    return a / b;
+}
+};
 let atual = "0"; // Valor atual exibido na calculadora
 let anterior = null; // Valor anterior armazenado para operações
 let operador = null; // Operador selecionado (+, -, *, /)
@@ -35,10 +44,16 @@ export function calcular(){
 }
     const A = parseFloat(anterior); // Converte o valor anterior para número
     const B = parseFloat(atual);
-    let resultado;
-        if (operador === "+"){
-            resultado = A + B;
+    const resultado = operacoes[operador](A, B);
+
+    // Se a operação devolveu null, foi divisão por zero
+    if (resultado === null){
+        atual = "Erro";// aparece no visor
+        anterior = null;// esquece a conta
+        operador = null;
+        return;// sai aqui: não chega no toString()
         }
+
         atual = resultado.toString(); // Atualiza o valor atual com o resultado do cálculo
         anterior = null; // Reseta o valor anterior e operador após o cálculo
         operador = null;
